@@ -627,7 +627,9 @@ button:focus-visible {
 
 .category-tag {
   display: inline-flex;
+  width: fit-content;
   min-height: 1.75rem;
+  align-items: center;
   padding: 0.25rem 0.625rem;
   border: 1px solid var(--color-border);
   border-radius: 999px;
@@ -1720,6 +1722,13 @@ button:focus-visible {
   letter-spacing: -0.06em;
 }
 
+.software-statement-inner p:not(.eyebrow) {
+  margin: 0;
+  color: var(--color-gray-700);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
 .company {
   background: linear-gradient(180deg, #f7f6f3 0%, #f2f1ee 100%);
 }
@@ -2028,6 +2037,10 @@ button:focus-visible {
   color: var(--color-white);
 }
 
+.site-footer .footer-brand p {
+  color: #bdbdb6;
+}
+
 .footer-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2113,8 +2126,30 @@ button:focus-visible {
   .mobility-ecosystem,
   .mobility-tech,
   .mobility-cta-wrap,
-  .ecosystem-summary-grid {
-    grid-template-columns: 1fr;
+  .ecosystem-summary-grid,
+  .company-layout,
+  .contact-panel,
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .company-layout {
+    align-items: start;
+    gap: var(--space-7);
+  }
+
+  .contact-actions {
+    justify-content: flex-start;
+  }
+
+  .ecosystem-grid,
+  .company-build-grid,
+  .company-ecosystem-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ecosystem-core {
+    grid-column: 1 / -1;
   }
 
   .product-grid {
@@ -2308,14 +2343,15 @@ button:focus-visible {
   }
 
   .hero-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     gap: var(--space-3);
-    padding-top: 8rem;
+    padding-top: 5.5rem;
     padding-bottom: 7rem;
   }
 
   .hero-copy {
+    min-width: 0;
     padding-bottom: 0;
   }
 
@@ -2323,8 +2359,33 @@ button:focus-visible {
     margin-bottom: var(--space-6);
   }
 
+  /* Headline: "Technology for" on its own line, typed phrase wraps beneath it
+     (the longest phrases cannot fit on one line at phone widths). */
   .hero h1 {
-    font-size: clamp(3.5rem, 15vw, 6rem);
+    display: block;
+    min-height: 2.8em;
+    font-size: clamp(2.25rem, 11vw, 4.25rem);
+    overflow-wrap: break-word;
+  }
+
+  .hero-static-copy {
+    display: block;
+    white-space: normal;
+  }
+
+  .hero-typing {
+    display: inline;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .hero-typing::after {
+    position: static;
+    display: inline-block;
+    width: 0.08em;
+    height: 0.8em;
+    margin-left: 0.06em;
+    vertical-align: -0.04em;
   }
 
   .hero-description {
@@ -2334,8 +2395,18 @@ button:focus-visible {
   }
 
   .hero-actions {
-    gap: var(--space-5);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
     margin-top: var(--space-6);
+  }
+
+  .hero-actions .button-dark {
+    border-color: rgb(255 255 255 / 28%);
+  }
+
+  .hero-actions .text-link {
+    align-self: flex-start;
   }
 
   .hero-art {
@@ -2407,17 +2478,57 @@ button:focus-visible {
   .software-statement-inner {
     padding: 1.5rem;
   }
+
+  .ecosystem-grid,
+  .company-build-grid,
+  .company-ecosystem-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ecosystem-grid {
+    margin-top: var(--space-7);
+  }
+
+  .ecosystem-item {
+    min-height: 13rem;
+  }
+
+  .company-build-card {
+    min-height: 12rem;
+  }
+
+  .ecosystem-node,
+  .ecosystem-core {
+    min-height: 8rem;
+  }
+
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contact-actions .button,
+  .contact-actions .button-secondary {
+    width: 100%;
+  }
+
+  .footer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 30rem) {
+  /* Decorative corner text collides with "Scroll to explore" on narrow phones. */
+  .hero-edge {
+    display: none;
+  }
 }
 
 @media (max-width: 22rem) {
   .hero h1 {
-    font-size: 3.125rem;
-  }
-
-  .hero-actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: var(--space-2);
+    font-size: 2.25rem;
   }
 }
 
